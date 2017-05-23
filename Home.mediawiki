@@ -1,0 +1,42 @@
+欢迎使用fangjee_generator代码生成器，让我们开始工作：
+
+***
+
+1、在mysql数据设计数据库
+
+CREATE TABLE `t_photo` (
+  `id` bigint(20) NOT NULL DEFAULT '0',
+  `company_id` bigint(20) DEFAULT NULL,
+  `photo_name` varchar(30) DEFAULT '',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
+
+2、修改生成器jdbc连接config.properties
+schema=youngfinance
+driverClassName=com.mysql.jdbc.Driver
+validationQuery=SELECT 1
+jdbc_url=jdbc:mysql://192.168.102.15:3306/youngfinance?useUnicode=true&characterEncoding=utf8
+jdbc_username=root
+jdbc_password=123456
+dbType=mysql
+==========================================================================================================================
+schema：必填
+jdbc_url:必填
+jdbc_username：必填
+jdbc_password: 必填
+默认其他参数不变
+3、启动测试（DemoCode.java）
+
+//原来的项目目录，这个地方决定了，controller的扫描路径
+cfg.setBasePackage("com.fangjian.framework");		
+//模块包,同一模块这个地方不需要修改,，比如系统管理模块，设备管理模块
+cfg.setBizPackage("youngy");
+//mvc:com.jiesai.framework.controller.iemsuser;
+//要生成的表名称
+cfg.setTable_name("t_photo");
+//表中文名称
+cfg.setCode_name("照片表");
+//在硬盘路径下输出
+cfg.setOutput_path("D:\\generator-output\\gci_test");	
+
+**run as java application	**
